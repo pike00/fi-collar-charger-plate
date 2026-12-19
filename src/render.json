@@ -1,0 +1,9 @@
+{
+  "parts": [
+    {"stl": "export/fi-collar-charger-plate.stl", "color": "#f4f1ef"}
+  ],
+  "views": {
+    "hero": {"yaw_deg": -11, "pitch_deg": 17},
+    "front": {"yaw_deg": 0, "pitch_deg": 5}
+  }
+}
