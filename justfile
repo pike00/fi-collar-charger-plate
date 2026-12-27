@@ -12,6 +12,22 @@ fn       := "96"
 default:
     @just --list
 
+# Check the current SolidCraft model and snapshot; see VERSIONING.md.
+model-check:
+    python3 bin/model-version.py check
+
+# Refresh the diffable design snapshot after validating the build.
+model-snapshot:
+    python3 bin/model-version.py snapshot
+
+# Install the project commit hook while preserving existing configured hooks.
+install-model-hook:
+    python3 bin/model-version.py install-hooks
+
+# Exercise staged-content and hook preservation behavior in isolated repos.
+test-model-version:
+    python3 -m unittest discover -s tests -p test_model_version.py
+
 # Export the print-ready plate at high $fn.
 build:
     OPENSCADPATH={{oscadpath}} {{openscad}} -D '$fn={{fn}}' \
